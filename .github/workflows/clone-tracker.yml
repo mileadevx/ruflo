@@ -35,7 +35,7 @@ concurrency:
 jobs:
   track:
     name: Snapshot clones for ruflo ecosystem
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       - name: Checkout main
