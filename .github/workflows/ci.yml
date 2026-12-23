@@ -16,7 +16,7 @@ jobs:
   # Code quality and security checks
   security:
     name: Security & Code Quality
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -89,7 +89,7 @@ jobs:
   # Documentation generation
   docs:
     name: Documentation & Examples
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     
     steps:
       - name: Checkout code
@@ -266,7 +266,7 @@ jobs:
   # Deployment (only on main branch)
   deploy:
     name: Deploy & Release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [build]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
 
@@ -302,7 +302,7 @@ jobs:
   # Final status check
   status:
     name: CI Status
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [security, test, build]
     if: always()
     
