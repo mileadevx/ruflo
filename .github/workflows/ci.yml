@@ -16,7 +16,7 @@ jobs:
   # Code quality and security checks
   security:
     name: Security & Code Quality
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -54,7 +54,7 @@ jobs:
   # All tests
   test:
     name: Test Suite
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     strategy:
       matrix:
         os: [ubuntu-latest]
@@ -89,7 +89,7 @@ jobs:
   # Documentation generation
   docs:
     name: Documentation & Examples
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     
     steps:
       - name: Checkout code
@@ -109,7 +109,7 @@ jobs:
   # Build and package
   build:
     name: Build & Package (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     needs: [security, test]
     strategy:
       fail-fast: false
@@ -266,7 +266,7 @@ jobs:
   # Deployment (only on main branch)
   deploy:
     name: Deploy & Release
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     needs: [build]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
 
@@ -302,7 +302,7 @@ jobs:
   # Final status check
   status:
     name: CI Status
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     needs: [security, test, build]
     if: always()
     
